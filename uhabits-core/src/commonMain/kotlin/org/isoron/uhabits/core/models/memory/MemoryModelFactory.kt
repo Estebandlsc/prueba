@@ -27,6 +27,7 @@ class MemoryModelFactory : ModelFactory {
     override fun buildComputedEntries() = EntryList()
     override fun buildOriginalEntries() = EntryList()
     override fun buildHabitList() = MemoryHabitList()
+    override fun buildHabitGroupList() = MemoryHabitGroupList()
     override fun buildScoreList() = ScoreList()
     override fun buildStreakList() = StreakList()
 }

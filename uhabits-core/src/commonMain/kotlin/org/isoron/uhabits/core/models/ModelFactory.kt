@@ -34,9 +34,12 @@ interface ModelFactory {
             computedEntries = buildComputedEntries()
         )
     }
+    fun buildHabitGroup(): HabitGroup = HabitGroup()
+
     fun buildComputedEntries(): EntryList
     fun buildOriginalEntries(): EntryList
     fun buildHabitList(): HabitList
+    fun buildHabitGroupList(): HabitGroupList
     fun buildScoreList(): ScoreList
     fun buildStreakList(): StreakList
 }

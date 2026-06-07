@@ -27,6 +27,7 @@ data class Habit(
     var color: PaletteColor = PaletteColor(8),
     var description: String = "",
     var frequency: Frequency = Frequency.DAILY,
+    var groupUUID: String? = null,
     var id: Long? = null,
     var isArchived: Boolean = false,
     var name: String = "",
@@ -54,6 +55,9 @@ data class Habit(
 
     val uriString: String
         get() = "content://org.isoron.uhabits/habit/$id"
+
+    val isInGroup: Boolean
+        get() = groupUUID != null
 
     fun hasReminder(): Boolean = reminder != null
 
@@ -113,6 +117,7 @@ data class Habit(
         this.color = other.color
         this.description = other.description
         this.frequency = other.frequency
+        this.groupUUID = other.groupUUID
         // this.id should not be copied
         this.isArchived = other.isArchived
         this.name = other.name
@@ -133,6 +138,7 @@ data class Habit(
         if (color != other.color) return false
         if (description != other.description) return false
         if (frequency != other.frequency) return false
+        if (groupUUID != other.groupUUID) return false
         if (id != other.id) return false
         if (isArchived != other.isArchived) return false
         if (name != other.name) return false
@@ -152,6 +158,7 @@ data class Habit(
         var result = color.hashCode()
         result = 31 * result + description.hashCode()
         result = 31 * result + frequency.hashCode()
+        result = 31 * result + (groupUUID?.hashCode() ?: 0)
         result = 31 * result + (id?.hashCode() ?: 0)
         result = 31 * result + isArchived.hashCode()
         result = 31 * result + name.hashCode()

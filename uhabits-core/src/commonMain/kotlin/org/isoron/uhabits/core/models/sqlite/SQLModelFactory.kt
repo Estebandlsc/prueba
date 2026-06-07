@@ -20,6 +20,7 @@ package org.isoron.uhabits.core.models.sqlite
 
 import me.tatarka.inject.annotations.Inject
 import org.isoron.uhabits.core.database.EntryRepository
+import org.isoron.uhabits.core.database.HabitGroupRepository
 import org.isoron.uhabits.core.database.HabitRepository
 import org.isoron.uhabits.core.models.EntryList
 import org.isoron.uhabits.core.models.ModelFactory
@@ -34,11 +35,13 @@ class SQLModelFactory(
     val database: org.isoron.platform.io.Database
 ) : ModelFactory {
     val habitRepository = HabitRepository(database)
+    val habitGroupRepository = HabitGroupRepository(database)
     val entryRepository = EntryRepository(database)
 
     override fun buildOriginalEntries() = SQLiteEntryList(entryRepository)
     override fun buildComputedEntries() = EntryList()
     override fun buildHabitList() = SQLiteHabitList(this)
+    override fun buildHabitGroupList() = SQLiteHabitGroupList(this)
     override fun buildScoreList() = ScoreList()
     override fun buildStreakList() = StreakList()
 }
